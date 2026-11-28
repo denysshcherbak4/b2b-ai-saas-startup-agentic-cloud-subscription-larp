@@ -1,0 +1,4 @@
+id,plan_code,name,kind,basic_seats,pro_seats,version_no,list_price,terms,on_sale_from,on_sale_to
+1,BASIC,Basic,individual,1,0,1,30.00,Monthly price per Basic seat,2026-01-01,
+2,PRO,Pro,individual,0,1,1,90.00,Monthly price per Pro seat,2026-01-01,
+3,BUNDLE21,Team Bundle,bundle,20,1,1,550.00,Monthly price per bundle,2026-01-01,
