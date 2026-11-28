@@ -6,12 +6,15 @@ services:
     environment:
       POSTGRES_DB: b2b_final_project
       POSTGRES_USER: student
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-b2b-local-db}
     ports:
       - "127.0.0.1:55433:5432"
     volumes:
       - postgres-data:/var/lib/postgresql
       - ./data:/data:ro
+      - ./schema:/schema:ro
+      - ./operations:/operations:ro
+      - ./runtime:/runtime:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U student -d b2b_final_project"]
       interval: 5s
@@ -22,7 +25,7 @@ services:
     image: dpage/pgadmin4:9.17
     environment:
       PGADMIN_DEFAULT_EMAIL: student@course.local
-      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:?Set PGADMIN_DEFAULT_PASSWORD}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:-b2b-local-pgadmin}
       PGADMIN_CONFIG_ALLOW_SPECIAL_EMAIL_DOMAINS: "['local']"
     ports:
       - "127.0.0.1:55051:80"
