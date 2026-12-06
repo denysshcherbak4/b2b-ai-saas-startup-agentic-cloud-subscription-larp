@@ -18,7 +18,11 @@
 
 ## Роль 3 – Нікіта
 
-[дописати]
+I used ChatGPT to help me write and test the SQL code and understand concepts. It also helped me identify and fix code issues.
+
+- Дата: 06.12.2026 (коміт `4f9020f` у гілці `Nikita`)
+- Промпти: [дописати]
+- Файли: `stories/3_licence_allocation/` [уточнити]
 
 ## Роль 4 – Тарас
 **05.12.2026, Claude (Anthropic).** Допомога з виконанням моєї частини завдання.
