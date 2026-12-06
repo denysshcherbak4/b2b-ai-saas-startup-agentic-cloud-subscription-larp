@@ -63,9 +63,9 @@
 
 | № | Правило | Тип | Тест | Стан |
 |---|---|---|---|---|
-| 1 | quantity_moved > 0 (напрямок задають source_item_id і target_item_id) | check | tests/part4_constraints.sql, блоки 1а і 1б | перевірено |
-| 2 | хоча б одна з source_item_id і target_item_id не порожня (або, а не обидві) | check | tests/part4_constraints.sql, блоки 2а і 2б | перевірено |
-| 3 | місць видано не більше, ніж куплено (ємність за рівнем: quantity * basic_seats / pro_seats) | запит з блокуванням позиції (for update), без тригера | tests/part4_constraints.sql, блоки 3а, 3б, 3в | перевірено |
+| 1 | quantity_moved > 0 (напрямок задають source_item_id і target_item_id) | check | stories/4_quantity_changes/checks_constraints.sql, блоки 1а і 1б | перевірено |
+| 2 | хоча б одна з source_item_id і target_item_id не порожня (або, а не обидві) | check | stories/4_quantity_changes/checks_constraints.sql, блоки 2а і 2б | перевірено |
+| 3 | місць видано не більше, ніж куплено (ємність за рівнем: quantity * basic_seats / pro_seats) | запит з блокуванням позиції (for update), без тригера | stories/4_quantity_changes/checks_constraints.sql, блоки 3а, 3б, 3в | перевірено |
 
 Відкрите питання для команди: чи класти обмеження в schema/schema.sql у create table, чи в окремий файл частини 4.
 
@@ -114,9 +114,9 @@ select "до" -> begin -> кілька update / insert -> select "після" з
 
 | Кейс | Історія | Файл | Стан |
 |---|---|---|---|
-| 5 | перехід 3 людей з Basic на Pro з 16.06, доплата 81 | tests/part4_case5_upgrade_basic_to_pro.sql | скорочено, перевірено на копії |
-| 6 | два переходи і зміна прайсу посеред місяця | tests/part4_case6_price_change.sql | перевірено на копії |
-| 7 | список на пониження застарів | tests/part4_case7_stale_downgrade_list.sql | перевірено на копії |
-| 8 | повторне повідомлення про оплату | tests/part4_case8_duplicate_payment.sql | перевірено в pgAdmin |
+| 5 | перехід 3 людей з Basic на Pro з 16.06, доплата 81 | stories/4_quantity_changes/simple_upgrade_part_of_team/01_upgrade_basic_to_pro.sql | скорочено, перевірено на копії |
+| 6 | два переходи і зміна прайсу посеред місяця | stories/4_quantity_changes/extra/01_price_change_mid_month.sql | перевірено на копії |
+| 7 | список на пониження застарів | stories/4_quantity_changes/deep_stale_downgrade_list/01_stale_downgrade_list.sql | перевірено на копії |
+| 8 | повторне повідомлення про оплату | stories/4_quantity_changes/extra/02_duplicate_payment.sql | перевірено в pgAdmin |
 
 Зведення всіх історій для захисту: docs/part4_user_stories.md
