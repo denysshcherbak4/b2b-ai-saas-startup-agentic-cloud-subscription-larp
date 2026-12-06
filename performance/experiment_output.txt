@@ -1,0 +1,114 @@
+Pager usage is off.
+SET
+BEGIN
+ANALYZE
+== Обсяг даних
+ allocations_total | allocations_active | periods_total | buying_groups 
+-------------------+--------------------+---------------+---------------
+              6061 |                 61 |           302 |            51
+(1 row)
+
+== ДО: запит 1
+                                         QUERY PLAN                                          
+---------------------------------------------------------------------------------------------
+ Aggregate (actual time=0.550..0.551 rows=1 loops=1)
+   Buffers: shared hit=64
+   ->  Seq Scan on seat_allocations (actual time=0.006..0.543 rows=60 loops=1)
+         Filter: ((released_at IS NULL) AND (item_id = 1) AND (access_tier = 'Basic'::text))
+         Rows Removed by Filter: 6001
+         Buffers: shared hit=64
+ Planning:
+   Buffers: shared hit=16
+ Planning Time: 0.091 ms
+ Execution Time: 0.570 ms
+(10 rows)
+
+ q1_result 
+-----------
+        60
+(1 row)
+
+== ДО: запит 2
+                                        QUERY PLAN                                        
+------------------------------------------------------------------------------------------
+ Hash Join (actual time=0.049..0.109 rows=3 loops=1)
+   Hash Cond: (i.period_id = p.id)
+   Buffers: shared hit=6
+   ->  Seq Scan on subscription_items i (actual time=0.005..0.033 rows=303 loops=1)
+         Buffers: shared hit=3
+   ->  Hash (actual time=0.031..0.031 rows=2 loops=1)
+         Buckets: 1024  Batches: 1  Memory Usage: 9kB
+         Buffers: shared hit=3
+         ->  Seq Scan on subscription_periods p (actual time=0.005..0.027 rows=2 loops=1)
+               Filter: ((buying_group_org_id = 1) AND (starts_on = '2026-06-01'::date))
+               Rows Removed by Filter: 300
+               Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=56
+ Planning Time: 0.273 ms
+ Execution Time: 0.125 ms
+(16 rows)
+
+ q2_rows | q2_total 
+---------+----------
+       3 |  3060.00
+(1 row)
+
+== Створюємо індекси
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+ANALYZE
+       index_name        | index_size 
+-------------------------+------------
+ idx_allocations_active  | 16 kB
+ idx_periods_group_start | 16 kB
+(2 rows)
+
+== ПІСЛЯ: запит 1
+                                                    QUERY PLAN                                                     
+-------------------------------------------------------------------------------------------------------------------
+ Aggregate (actual time=0.040..0.041 rows=1 loops=1)
+   Buffers: shared hit=1 read=1
+   ->  Index Only Scan using idx_allocations_active on seat_allocations (actual time=0.020..0.032 rows=60 loops=1)
+         Index Cond: ((item_id = 1) AND (access_tier = 'Basic'::text))
+         Heap Fetches: 60
+         Buffers: shared hit=1 read=1
+ Planning:
+   Buffers: shared hit=16 read=1
+ Planning Time: 0.205 ms
+ Execution Time: 0.058 ms
+(10 rows)
+
+ q1_result 
+-----------
+        60
+(1 row)
+
+== ПІСЛЯ: запит 2
+                                        QUERY PLAN                                        
+------------------------------------------------------------------------------------------
+ Hash Join (actual time=0.043..0.094 rows=3 loops=1)
+   Hash Cond: (i.period_id = p.id)
+   Buffers: shared hit=6
+   ->  Seq Scan on subscription_items i (actual time=0.006..0.030 rows=303 loops=1)
+         Buffers: shared hit=3
+   ->  Hash (actual time=0.025..0.025 rows=2 loops=1)
+         Buckets: 1024  Batches: 1  Memory Usage: 9kB
+         Buffers: shared hit=3
+         ->  Seq Scan on subscription_periods p (actual time=0.004..0.022 rows=2 loops=1)
+               Filter: ((buying_group_org_id = 1) AND (starts_on = '2026-06-01'::date))
+               Rows Removed by Filter: 300
+               Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=29 read=1
+ Planning Time: 0.219 ms
+ Execution Time: 0.110 ms
+(16 rows)
+
+ q2_rows | q2_total 
+---------+----------
+       3 |  3060.00
+(1 row)
+
+ROLLBACK
