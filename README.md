@@ -70,5 +70,10 @@ docs/          diagram.png, матеріали ролей
 
 ## Інше
 
-- Звіт: [посилання на Google Doc]
-- AI disclosure: `ai_disclosure.md`
+- Звіт: [`REPORT.md`](REPORT.md)
+- Презентація: [Google Doc](https://docs.google.com/document/d/1SYmGtIymxp_mmgwlOY0htvNB-1uYTz6yDkUw0ab0V50/edit?tab=t.0)
+- Опис моделі й кейсів: [Google Doc](https://docs.google.com/document/d/18NOXdhzzRIUB3_NrI70o44s6pE5FPyTtE4g4uLkYU2c/edit)
+- Діаграма моделі: [`docs/diagram.png`](docs/diagram.png)
+- Матеріали ролей: [`docs/role1/Role1_Department_Transfer.docx`](docs/role1/Role1_Department_Transfer.docx), [`docs/role4/user_stories.md`](docs/role4/user_stories.md), [`docs/role4/notes.md`](docs/role4/notes.md)
+- Експеримент з індексами: [`performance/experiment.sql`](performance/experiment.sql), вивід – [`performance/experiment_output.txt`](performance/experiment_output.txt)
+- AI disclosure: [`ai_disclosure.md`](ai_disclosure.md)
