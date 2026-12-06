@@ -35,7 +35,7 @@ group by invoices.document_no;
 -- select 1 / 0;
 -- rollback;
 
--- expected: 0 rows after rollback
+-- expected: 2 rows before rollback
 select *
 from invoices
 where id in (800001, 800002);
