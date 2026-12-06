@@ -18,11 +18,42 @@
 
 ## Роль 3 – Нікіта
 
-I used ChatGPT to help me write and test the SQL code and understand concepts. It also helped me identify and fix code issues.
+Tool used: ChatGPT
+Dates of use covered below: 5–6 December 2026
 
-- Дата: 06.12.2026 (коміт `4f9020f` у гілці `Nikita`)
-- Промпти: [дописати]
-- Файли: `stories/3_licence_allocation/` [уточнити]
+I used ChatGPT to help develop, explain and check my licence allocation cases.
+
+Prompts:
+
+“Check the project files in my folder and help me understand the database structure for my licence allocation cases.”
+
+“Do the Pro bundle and Basic–Pro swap cases use the existing tables and relationships correctly?”
+
+“Is the allocation logic in 02_assign_pro.sql correct, or does it need additional checks?”
+
+“Does reset.sql properly restore the test data, or have I missed anything?”
+
+“Can you review 03_session_a.sql? Does the swap logic cover the necessary conditions, or does it need more work?”
+
+“Does 05_results.sql show the results of the swap correctly, or should I change anything?”
+
+“Do the case files cover the expected results for both successful allocation and rejection when the quota is full?”
+
+“Do the rollback and two-session tests work as intended, or are there cases I should check again?”
+
+Files affected:
+
+stories/3_licence_allocation/simple_bundle_pro/01_prepare.sql
+stories/3_licence_allocation/simple_bundle_pro/02_assign_pro.sql
+stories/3_licence_allocation/simple_bundle_pro/03_check_full.sql
+stories/3_licence_allocation/simple_bundle_pro/04_finish.sql
+stories/3_licence_allocation/deep_basic_pro_swap/01_prepare.sql
+stories/3_licence_allocation/deep_basic_pro_swap/02_test_rollback.sql
+stories/3_licence_allocation/deep_basic_pro_swap/03_session_a.sql
+stories/3_licence_allocation/deep_basic_pro_swap/04_session_b.sql
+stories/3_licence_allocation/deep_basic_pro_swap/05_results.sql
+stories/3_licence_allocation/reset.sql
+
 
 ## Роль 4 – Тарас
 **05.12.2026, Claude (Anthropic).** Допомога з виконанням моєї частини завдання.
