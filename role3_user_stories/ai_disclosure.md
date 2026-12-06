@@ -1,0 +1,1 @@
+I used ChatGPT to help me write and test the SQL code and understand concepts. It also helped me identify and fix code issues.
