@@ -13,6 +13,11 @@ WHERE id IN (14921, 900050) AND organisation_id = 2 AND user_id = 103
 AND role = 'admin' AND valid_from = TIMESTAMPTZ '2026-06-01 00:00:00+00'
 AND valid_to IS NULL;
 
+-- Повертаємо користувачу 103 початкове членство (member без дати завершення).
+UPDATE memberships SET valid_to = NULL
+WHERE id = 103 AND organisation_id = 2 AND user_id = 103 AND role = 'member'
+AND valid_to = TIMESTAMPTZ '2026-06-01 00:00:00+00';
+
 COMMIT;
 
 SELECT (SELECT COUNT(*) FROM subscription_items WHERE id IN (1301, 900001)) AS test_items,

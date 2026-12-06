@@ -15,6 +15,8 @@ services:
       - ./schema:/schema:ro
       - ./operations:/operations:ro
       - ./runtime:/runtime:ro
+      - ./stories:/stories:ro
+      - ./performance:/performance:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U student -d b2b_final_project"]
       interval: 5s
