@@ -51,20 +51,20 @@ from purchases;
 -- adding to invoices for the complex case
 insert into invoices (
     id, payer_org_id, document_no, kind,
-    billing_start, billing_end, issued_at, status
+    billing_start, billing_end, issued_at, status, order_key
 )
 values (
     800001, 1, 'TEST-INVOICE-800001', 'invoice',
-    '2026-07-01', '2026-08-01', '2026-07-01 00:00:00+00', 'pending'
+    '2026-07-01', '2026-08-01', '2026-07-01 00:00:00+00', 'pending', 'order-001'
 );
 
 insert into invoices (
     id, payer_org_id, document_no, kind,
-    billing_start, billing_end, issued_at, status
+    billing_start, billing_end, issued_at, status, order_key
 )
 values (
     800002, 2, 'TEST-INVOICE-800002', 'invoice',
-    '2026-07-01', '2026-08-01', '2026-07-01 00:00:00+00', 'pending'
+    '2026-07-01', '2026-08-01', '2026-07-01 00:00:00+00', 'pending', 'order-001'
 );
 
 -- calculate and add invoice items

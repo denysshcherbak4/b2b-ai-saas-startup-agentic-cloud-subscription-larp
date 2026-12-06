@@ -15,6 +15,9 @@ SET TIME ZONE 'UTC';
 \ir 02_separate_payers_operation.sql
 \ir 03_separate_payers_tests.sql
 
+\echo '== 5. Повторний рахунок: очікується помилка unique'
+\ir 04_duplicate_invoice_test.sql
+
 \echo '== 5. Відкат операції: тестових рахунків не лишилось'
 ROLLBACK;
 SELECT count(*) AS test_invoices_after_rollback FROM invoices WHERE id IN (800001, 800002);

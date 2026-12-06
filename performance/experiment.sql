@@ -1,7 +1,7 @@
 -- Експеримент з індексами: два важливі запити до й після індексу, однакові параметри.
 -- Запуск (після runtime/run.sql): docker compose exec -T db psql -U student -d b2b_final_project -f /performance/experiment.sql
 -- Усе виконується в транзакції й відкочується: база після експерименту без змін.
--- Індекси взято з performance/indexes.sql.
+-- Другий індекс перевіряємо тут, але не залишаємо в indexes.sql.
 
 \pset pager off
 SET TIME ZONE 'UTC';

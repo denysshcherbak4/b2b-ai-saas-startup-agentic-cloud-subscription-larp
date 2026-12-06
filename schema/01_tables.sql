@@ -107,7 +107,9 @@ create table invoices (
     issued_at timestamptz not null,
     status text not null,
     paid_at timestamptz,
-    payment_ref text unique
+    payment_ref text unique,
+    order_key text,
+    unique (order_key, payer_org_id)
 );
 
 create table invoice_items (
