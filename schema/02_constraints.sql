@@ -1,4 +1,4 @@
---1. Корпоративна структура та членство. Обмеження цілісності даних.
+-- 1. Корпоративна структура та членство. Обмеження цілісності даних.
 
 --Дозволені лише визначені ролі.
 ALTER TABLE memberships
@@ -27,3 +27,15 @@ EXCLUDE USING gist (
     organisation_id WITH =,
     tstzrange(valid_from, valid_to, '[)') WITH &&
 );
+
+-- 4. Зміни кількості (роль 4). Обмеження для заявок quantity_changes.
+
+-- Кількість у заявці більша за нуль; напрямок задають source_item_id і target_item_id.
+ALTER TABLE quantity_changes
+ADD CONSTRAINT chk_quantity_moved_positive
+CHECK (quantity_moved > 0);
+
+-- У заявці заповнена хоча б одна з позицій: зменшити (source), докупити (target) або перенести (обидві).
+ALTER TABLE quantity_changes
+ADD CONSTRAINT chk_source_or_target
+CHECK (source_item_id IS NOT NULL OR target_item_id IS NOT NULL);

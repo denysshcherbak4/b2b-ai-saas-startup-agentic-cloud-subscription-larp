@@ -1,7 +1,7 @@
--- to look at the data
-select * from subscription_items;
-select * from plan_versions;
-select * from subscription_periods;
+-- to look at the data (закоментовано: у повному прогоні виводить сотні рядків)
+-- select * from subscription_items;
+-- select * from plan_versions;
+-- select * from subscription_periods;
 
 -- base case (the parent company is buying 60 basic, 
 -- the child company is buying 39 basic and 1 pro)
